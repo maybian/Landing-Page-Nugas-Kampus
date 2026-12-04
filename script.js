@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
   setupReveal();
   setupTestimonials();
   setupKarya();
+  setupPromo();
 });
 
 function setupReveal() {
@@ -525,4 +526,13 @@ function setupKarya() {
   });
 
   buildDots();
+}
+
+/* Promo: pengunjung dari iklan langsung diturunkan ke sini. */
+function setupPromo() {
+  var sec = document.getElementById('promo');
+  if (!sec) return;
+  if (!location.hash && /[?&](fbclid|utm_source)=/.test(location.search)) {
+    window.addEventListener('load', function () { sec.scrollIntoView({ behavior: 'smooth' }); });
+  }
 }

@@ -1789,3 +1789,36 @@ section { position: relative; padding: 70px 0; }
 }
 .karya-note { text-align: center; margin: 30px auto 16px; max-width: 560px; color: rgba(8,8,7,0.7); }
 .karya-cta { text-align: center; }
+
+/* ============ PROMO ============ */
+.promo { padding: 40px 0 56px; scroll-margin-top: 66px; }
+.promo-box { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 22px; padding: 18px; border-radius: var(--radius-md); border: 2px solid #ff8a00; background: linear-gradient(150deg, #15110b 0%, #080807 100%); color: #fff; box-shadow: 0 18px 48px rgba(255,138,0,.35); }
+.promo-img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; border-radius: 16px; }
+.promo-info { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.promo-badge { grid-column: 1 / -1; justify-self: center; background: #ff8a00; color: #080807; font-weight: 800; letter-spacing: .06em; font-size: .85rem; padding: 8px 18px; border-radius: 999px; animation: promo-denyut 1.8s ease-in-out infinite; }
+.promo-info h2 { color: #fff; font-size: 1.9rem; margin: 16px 0 4px; }
+.promo-harga s { display: block; opacity: .65; font-size: 1.1rem; text-decoration: line-through; text-decoration-color: #ff4d4d; }
+.promo-harga strong { display: block; color: #ff8a00; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 3rem; line-height: 1.1; }
+.promo-sub { margin: 8px 0 12px; }
+.promo-info ul { list-style: none; padding: 0; margin: 0 0 18px; text-align: left; display: grid; gap: 6px; }
+.promo-info li::before { content: "✓"; color: #ff8a00; font-weight: 800; margin-right: 10px; }
+@keyframes promo-denyut { 50% { transform: scale(1.07); } }
+@media (min-width: 820px) { .promo-box { grid-template-columns: 360px 1fr; padding: 26px; align-items: center; } .promo-info { align-items: flex-start; text-align: left; } }
+/* gerak kartu promo */
+.promo-box { animation: promo-melayang 4s ease-in-out infinite, promo-nyala 2s ease-in-out infinite; }
+.promo-box:hover { animation-play-state: paused; }
+.promo-info .btn-wa { position: relative; overflow: hidden; animation: promo-ajak 2.4s ease-in-out infinite; }
+.promo-info .btn-wa::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); animation: promo-kilau 2.4s ease-in-out infinite; }
+.promo-harga strong { animation: promo-harga 2.4s ease-in-out infinite; transform-origin: left center; }
+@keyframes promo-melayang { 50% { translate: 0 -8px; } }
+@keyframes promo-nyala { 0%, 100% { box-shadow: 0 12px 30px rgba(255,138,0,.18); } 50% { box-shadow: 0 18px 54px rgba(255,138,0,.48); } }
+@keyframes promo-ajak { 0%, 60%, 100% { transform: scale(1) rotate(0); } 68% { transform: scale(1.06) rotate(-2deg); } 76% { transform: scale(1.06) rotate(2deg); } 84% { transform: scale(1.04) rotate(-1deg); } }
+@keyframes promo-kilau { 0%, 35% { left: -60%; } 75%, 100% { left: 130%; } }
+@keyframes promo-harga { 50% { transform: scale(1.05); } }
+@media (max-width: 819px) { .promo-harga strong { transform-origin: center; } }
+/* gerak promo tetap jalan walau animasi perangkat dimatikan */
+@media (prefers-reduced-motion: reduce) {
+  .promo-box { animation-duration: 4s, 2s !important; animation-iteration-count: infinite !important; }
+  .promo-badge { animation-duration: 1.8s !important; animation-iteration-count: infinite !important; }
+  .promo-info .btn-wa, .promo-info .btn-wa::after, .promo-harga strong { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+}
